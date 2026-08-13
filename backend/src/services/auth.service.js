@@ -62,6 +62,16 @@ async function login(email, password) {
   // 3) Login OK — limpa as tentativas
   loginAttempts.clear(email);
 
+  // Compatibilidade da nova Administração Central:
+  // em bases já existentes, o admin legado do TI.OS pode ter sido criado antes
+  // do campo platformRole. Se ainda não existe nenhum Super Admin, promove
+  // automaticamente o primeiro usuário com role legado "admin" que autenticar.
+  // Isso evita bloquear todos os logins administrativos após a atualização.
+  if (user.role === 'admin' && user.platformRole !== 'super_admin') {
+    const superAdmins = await User.countDocuments({ platformRole: 'super_admin', active: true });
+    if (superAdmins === 0) user.platformRole = 'super_admin';
+  }
+
   user.lastLoginAt = new Date();
   await user.save();
 

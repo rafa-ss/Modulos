@@ -14,6 +14,10 @@ router.use('/chat', require('./chat.routes'));
 router.use('/staff-reports', require('./staffReport.routes'));
 router.use('/notifications', require('./notification.routes'));
 
+// Nova camada modular da plataforma: rotas isoladas para não interferir no TI.OS existente.
+router.use('/platform', require('./platform.routes'));
+router.use('/education', require('./education.routes'));
+
 router.get('/health', (_req, res) =>
   res.json({ success: true, service: 'os-abaetetuba-api', time: new Date().toISOString() })
 );

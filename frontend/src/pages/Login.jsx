@@ -29,7 +29,7 @@ export default function Login() {
     }
   }, []);
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to="/tios" replace />;
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -42,7 +42,7 @@ export default function Login() {
       else localStorage.removeItem(REMEMBER_KEY);
 
       toast.success('Bem-vindo(a)!');
-      navigate('/');
+      navigate('/tios');
     } catch (err) {
       // O backend retorna mensagens específicas:
       // - 401 com tempo de bloqueio quando ultrapassa 5 tentativas

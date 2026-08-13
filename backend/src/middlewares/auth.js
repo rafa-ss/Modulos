@@ -31,6 +31,7 @@ async function authenticate(req, _res, next) {
 function authorize(...roles) {
   return (req, _res, next) => {
     if (!req.user) return next(new AppError('Não autenticado', 401));
+    if (req.user.platformRole === 'super_admin') return next();
     if (roles.length && !roles.includes(req.user.role)) {
       return next(new AppError('Acesso negado para este perfil', 403));
     }

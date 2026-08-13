@@ -20,7 +20,9 @@ api.interceptors.response.use(
       localStorage.removeItem('os_token');
       if (!window.location.pathname.startsWith('/login')) {
         toast.error('Sessão expirada. Faça login novamente.');
-        setTimeout(() => (window.location.href = '/login'), 600);
+        const path = window.location.pathname;
+        const target = path.startsWith('/educacional') ? '/educacional/login' : path.startsWith('/admin') ? '/admin/login' : '/login';
+        setTimeout(() => (window.location.href = target), 600);
       }
     } else if (status >= 500) {
       toast.error(msg);

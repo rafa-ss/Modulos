@@ -2,6 +2,18 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
 const ROLES = ['admin', 'tecnico', 'atendente'];
+const PLATFORM_ROLES = ['super_admin', 'user'];
+const MODULE_ROLES = ['coordenador', 'tecnico', 'atendente'];
+
+const moduleAccessSchema = new mongoose.Schema(
+  {
+    moduleKey: { type: String, required: true, index: true },
+    role: { type: String, enum: MODULE_ROLES, required: true },
+    permissions: { type: [String], default: [] },
+    active: { type: Boolean, default: true },
+  },
+  { _id: false }
+);
 
 const userSchema = new mongoose.Schema(
   {
@@ -15,8 +27,14 @@ const userSchema = new mongoose.Schema(
       index: true,
     },
     password: { type: String, required: true, minlength: 6, select: false },
+    // Mantido para preservar 100% o RBAC legado do TI.OS.
     role: { type: String, enum: ROLES, default: 'atendente', index: true },
     permissions: { type: [String], default: [] },
+
+    // Nova camada central: não interfere no campo role usado pelo TI.OS.
+    platformRole: { type: String, enum: PLATFORM_ROLES, default: 'user', index: true },
+    moduleAccess: { type: [moduleAccessSchema], default: [] },
+
     active: { type: Boolean, default: true, index: true },
     phone: { type: String, default: '' },
     avatarUrl: { type: String, default: '' },
@@ -45,5 +63,7 @@ userSchema.methods.toJSON = function () {
 };
 
 userSchema.statics.ROLES = ROLES;
+userSchema.statics.PLATFORM_ROLES = PLATFORM_ROLES;
+userSchema.statics.MODULE_ROLES = MODULE_ROLES;
 
 module.exports = mongoose.model('User', userSchema);

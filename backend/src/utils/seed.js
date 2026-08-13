@@ -11,7 +11,15 @@ const { syncCounterToExisting, parseTermNumber } = require('../services/termNumb
 async function ensureAdmin() {
   const existing = await User.findOne({ email: env.SEED_ADMIN_EMAIL });
   if (existing) {
-    logger.info(`[seed] admin já existe: ${existing.email}`);
+    // Nova camada central: garante que o admin inicial tenha acesso de Super Administrador
+    // sem alterar o role legado usado pelo TI.OS.
+    if (existing.platformRole !== 'super_admin') {
+      existing.platformRole = 'super_admin';
+      await existing.save();
+      logger.info(`[seed] admin promovido a super administrador central: ${existing.email}`);
+    } else {
+      logger.info(`[seed] admin já existe: ${existing.email}`);
+    }
     return existing;
   }
   const admin = await User.create({
@@ -19,6 +27,7 @@ async function ensureAdmin() {
     email: env.SEED_ADMIN_EMAIL,
     password: env.SEED_ADMIN_PASSWORD,
     role: 'admin',
+    platformRole: 'super_admin',
     active: true,
   });
   logger.info(`[seed] admin criado: ${admin.email} / senha: ${env.SEED_ADMIN_PASSWORD}`);

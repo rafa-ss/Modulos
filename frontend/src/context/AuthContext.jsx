@@ -39,13 +39,31 @@ export function AuthProvider({ children }) {
     return data.user;
   }
 
+  async function loginModule(email, password, moduleKey) {
+    const { data } = await api.post('/auth/login-module', { email, password, moduleKey });
+    localStorage.setItem('os_token', data.token);
+    localStorage.setItem('active_module', moduleKey);
+    setUser(data.user);
+    return { user: data.user, moduleAccess: data.moduleAccess };
+  }
+
   function logout() {
     localStorage.removeItem('os_token');
     setUser(null);
     window.location.href = '/login';
   }
 
-  const hasRole = (...roles) => user && roles.includes(user.role);
+  const hasRole = (...roles) => user && (user.platformRole === 'super_admin' || roles.includes(user.role));
+  const isSuperAdmin = () => user?.platformRole === 'super_admin';
+  const moduleAccess = (moduleKey) => user?.moduleAccess?.find((m) => m.moduleKey === moduleKey && m.active !== false);
+  const hasModuleAccess = (moduleKey, permission) => {
+    if (user?.platformRole === 'super_admin') return true;
+    const access = moduleAccess(moduleKey);
+    if (!access) return false;
+    if (access.role === 'coordenador') return true;
+    if (!permission) return true;
+    return access.permissions?.includes(permission);
+  };
 
   /**
    * Atualiza o usuário em memória imediatamente (sem ir ao backend).
@@ -57,7 +75,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={{
-      user, loading, login, logout, hasRole,
+      user, loading, login, loginModule, logout, hasRole, isSuperAdmin, moduleAccess, hasModuleAccess,
       reload: loadMe,
       updateUser,
     }}>
