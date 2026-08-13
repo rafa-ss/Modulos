@@ -110,6 +110,21 @@ export default function ModuleShell({
 
         {/* Menu lateral recuado */}
         <nav className="space-y-1.5 p-2">
+          <NavLink
+            to="/"
+            end
+            onClick={() => setOpen(false)}
+            className="group/item relative flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:justify-center"
+          >
+            <Home size={20} className="shrink-0" />
+            <span className="whitespace-nowrap lg:hidden">Portal principal</span>
+            <span
+              className="pointer-events-none absolute left-full top-1/2 z-[60] ml-4 hidden -translate-y-1/2 -translate-x-2 scale-90 whitespace-nowrap rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 px-4 py-2.5 text-sm font-semibold text-white opacity-0 shadow-2xl shadow-slate-900/40 ring-1 ring-white/10 transition-all duration-200 ease-out group-hover/item:translate-x-0 group-hover/item:scale-100 group-hover/item:opacity-100 before:absolute before:right-full before:top-1/2 before:-translate-y-1/2 before:border-[7px] before:border-transparent before:border-r-slate-900 before:content-[''] lg:block"
+            >
+              Portal principal
+            </span>
+          </NavLink>
+
           {items.map((it) => {
             const Icon = it.icon;
             const selected = active === it.key;

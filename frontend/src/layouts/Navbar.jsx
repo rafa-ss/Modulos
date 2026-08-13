@@ -64,7 +64,7 @@ export default function Navbar({ onMenu }) {
                   </div>
                 </div>
                 <button
-                  onClick={() => { setMenu(false); navigate('/perfil'); }}
+                  onClick={() => { setMenu(false); navigate('/tios/perfil'); }}
                   className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
                   <User size={16} /> Meu perfil

@@ -49,8 +49,11 @@ export function AuthProvider({ children }) {
 
   function logout() {
     localStorage.removeItem('os_token');
+    localStorage.removeItem('active_module');
     setUser(null);
-    window.location.href = '/login';
+    // O logout é comum a todos os módulos. Depois de sair, o usuário deve
+    // retornar ao Portal principal, e não ao login específico do TI.OS.
+    window.location.replace('/');
   }
 
   const hasRole = (...roles) => user && (user.platformRole === 'super_admin' || roles.includes(user.role));

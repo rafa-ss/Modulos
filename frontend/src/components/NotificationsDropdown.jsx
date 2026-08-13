@@ -3,6 +3,7 @@ import { Bell, CheckCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import { formatDate } from '../utils/format';
+import { normalizeAppLink } from '../utils/routes';
 
 export default function NotificationsDropdown() {
   const [open, setOpen] = useState(false);
@@ -63,7 +64,7 @@ export default function NotificationsDropdown() {
             {items.map((n) => (
               <Link
                 key={n._id}
-                to={n.link || '#'}
+                to={normalizeAppLink(n.link)}
                 onClick={() => setOpen(false)}
                 className={`block px-4 py-3 border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 ${!n.read ? 'bg-brand-50/40 dark:bg-brand-900/10' : ''}`}
               >

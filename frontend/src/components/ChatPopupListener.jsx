@@ -31,7 +31,7 @@ export default function ChatPopupListener() {
         if (novos.length > 0) {
           novos.forEach(m => seenRef.current.add(m._id));
           // Não mostra popup se já estiver no chat
-          if (!location.pathname.startsWith('/chat')) {
+          if (!location.pathname.startsWith('/tios/chat') && !location.pathname.startsWith('/chat')) {
             setPopups(prev => [...novos.reverse(), ...prev].slice(0, 4));
             // Auto-dismiss após 8s
             novos.forEach(m => {
@@ -55,7 +55,7 @@ export default function ChatPopupListener() {
   }
   function open(msg) {
     const to = msg.to ? msg.from._id : 'general';
-    navigate('/chat', { state: { activeContact: to } });
+    navigate('/tios/chat', { state: { activeContact: to } });
     setPopups([]);
   }
 

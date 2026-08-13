@@ -298,7 +298,7 @@ export default function Orders() {
                 {items.map((o) => (
                   <tr
                     key={o._id}
-                    onClick={() => navigate(`/ordens/${o._id}`)}
+                    onClick={() => navigate(`/tios/ordens/${o._id}`)}
                     className={`cursor-pointer transition-colors ${
                       STATUS_ROW_COLOR[o.status] || 'hover:bg-brand-50/60 dark:hover:bg-brand-900/10'
                     }`}

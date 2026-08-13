@@ -292,7 +292,7 @@ export default function Laboratories() {
                 {labItems.map(lab => (
                   <LabMapCard key={lab._id} lab={lab}
                     isAdmin={isAdmin}
-                    onOpen={() => navigate(`/laboratorios/${lab._id}`)}
+                    onOpen={() => navigate(`/tios/laboratorios/${lab._id}`)}
                     onEdit={() => { setEditing(lab); setOpen(true); }}
                     onRemove={() => remove(lab)}/>
                 ))}

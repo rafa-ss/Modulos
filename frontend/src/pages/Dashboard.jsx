@@ -9,6 +9,7 @@ import api from '../services/api';
 import { formatDate, typeLabel, STATUS_LABEL, STATUS_ROW_COLOR } from '../utils/format';
 import { useAuth } from '../context/AuthContext';
 import RecentMessagesCard from '../components/RecentMessagesCard';
+import { normalizeAppLink } from '../utils/routes';
 
 // Mapa de ícones para a central de alertas (vem como string do backend)
 const ALERT_ICONS = { CalendarClock, XCircle, PackageMinus, Clock, Eye, AlertTriangle };
@@ -133,10 +134,10 @@ export default function Dashboard() {
           <Monitor size={13}/> Laboratórios
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
-          <Kpi to="/laboratorios" icon={Monitor} color="indigo" label="Labs ativos" value={labs.ativos}/>
-          <Kpi to="/laboratorios" icon={XCircle} color="rose" label="Com defeito" value={labs.comDefeito} pulse={labs.comDefeito > 0}/>
-          <Kpi to="/laboratorios" icon={Eye} color="amber" label="Sem vistoria" value={labs.semVistoria}/>
-          <Kpi to="/equipamentos" icon={Boxes} color="emerald" label="Estoque" value={estoque.total} sub="unidades"/>
+          <Kpi to="/tios/laboratorios" icon={Monitor} color="indigo" label="Labs ativos" value={labs.ativos}/>
+          <Kpi to="/tios/laboratorios" icon={XCircle} color="rose" label="Com defeito" value={labs.comDefeito} pulse={labs.comDefeito > 0}/>
+          <Kpi to="/tios/laboratorios" icon={Eye} color="amber" label="Sem vistoria" value={labs.semVistoria}/>
+          <Kpi to="/tios/equipamentos" icon={Boxes} color="emerald" label="Estoque" value={estoque.total} sub="unidades"/>
         </div>
       </div>
 
@@ -148,7 +149,7 @@ export default function Dashboard() {
             title="Mapa dos Laboratórios"
             icon={Monitor}
             count={labs.mapa.length}
-            to="/laboratorios"
+            to="/tios/laboratorios"
             className="flex flex-col"
           >
             {labs.mapa.length === 0 ? (
@@ -186,7 +187,7 @@ export default function Dashboard() {
                 const Icon = ALERT_ICONS[a.icon] || AlertTriangle;
                 const st = ALERT_STYLE[a.level] || ALERT_STYLE.info;
                 return (
-                  <Link key={i} to={a.link || '#'}
+                  <Link key={i} to={normalizeAppLink(a.link)}
                     className={`flex items-start gap-2 p-2 rounded-lg border ${st.wrap} hover:shadow-sm transition group`}>
                     <span className={`mt-0.5 shrink-0 ${st.text}`}><Icon size={15}/></span>
                     <div className="min-w-0 flex-1">
@@ -212,7 +213,7 @@ export default function Dashboard() {
         </div>
         {/* Últimas Ordens de Serviço — 80% */}
         <div className="xl:col-span-4">
-          <Panel title="Últimas Ordens de Serviço" icon={ClipboardList} to="/ordens"
+          <Panel title="Últimas Ordens de Serviço" icon={ClipboardList} to="/tios/ordens"
             className="h-[350px] flex flex-col">
             {os.ultimas.length === 0 ? (
               <Empty icon={ClipboardList} text="Nenhuma O.S. registrada."/>
@@ -231,7 +232,7 @@ export default function Dashboard() {
                   <tbody>
                     {os.ultimas.map(o => (
                       <tr key={o._id}
-                        onClick={() => navigate(`/ordens/${o._id}`)}
+                        onClick={() => navigate(`/tios/ordens/${o._id}`)}
                         title="Clique para abrir a O.S."
                         className={`cursor-pointer border-b border-slate-50 dark:border-slate-800/60 transition ${STATUS_ROW_COLOR[o.status] || 'hover:bg-slate-50 dark:hover:bg-slate-800/40'}`}>
                         <td className="py-2 px-2">
@@ -340,7 +341,7 @@ function LabMiniCard({ lab }) {
   // colunas do mini-mapa conforme a quantidade (mantém quadradinhos)
   const cols = cells.length <= 4 ? 4 : cells.length <= 9 ? 5 : cells.length <= 16 ? 6 : 8;
   return (
-    <Link to={`/laboratorios/${lab._id}`}
+    <Link to={`/tios/laboratorios/${lab._id}`}
       className="group relative flex flex-col rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 hover:shadow-lg hover:-translate-y-0.5 transition-all overflow-hidden">
       <span className={`absolute top-0 left-0 right-0 h-1 ${h.cell}`}/>
       <div className="flex items-center gap-1.5 mt-1">

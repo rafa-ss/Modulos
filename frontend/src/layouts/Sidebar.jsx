@@ -1,20 +1,19 @@
 import { NavLink } from 'react-router-dom';
 import {
-  LayoutDashboard, ClipboardList, MonitorSmartphone,Package, School, Users,
-  BarChart3, FlaskConical, MessageCircle, UserCircle, X
+  LayoutDashboard, ClipboardList, MonitorSmartphone, Package, School, Users,
+  BarChart3, MessageCircle, Home, X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const items = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, roles: ['admin', 'tecnico', 'atendente'] },
-  { to: '/ordens', label: 'Ordens de Serviço', icon: ClipboardList, roles: ['admin', 'tecnico', 'atendente'] },
-  { to: '/laboratorios', label: 'Laboratórios', icon: MonitorSmartphone, roles: ['admin', 'tecnico'] },
-  { to: '/equipamentos', label: 'Equipamentos', icon: Package, roles: ['admin', 'tecnico'] },
-   { to: '/relatorios', label: 'Relatórios', icon: BarChart3, roles: ['admin', 'tecnico'] },
-  { to: '/escolas', label: 'Escolas', icon: School, roles: ['admin', 'tecnico', 'atendente'] },
-  { to: '/chat', label: 'Chat da Equipe', icon: MessageCircle, roles: ['admin', 'tecnico', 'atendente'] },
-  { to: '/usuarios', label: 'Usuários', icon: Users, roles: ['admin'] },
-
+  { to: '/tios', label: 'Dashboard', icon: LayoutDashboard, roles: ['admin', 'tecnico', 'atendente'] },
+  { to: '/tios/ordens', label: 'Ordens de Serviço', icon: ClipboardList, roles: ['admin', 'tecnico', 'atendente'] },
+  { to: '/tios/laboratorios', label: 'Laboratórios', icon: MonitorSmartphone, roles: ['admin', 'tecnico'] },
+  { to: '/tios/equipamentos', label: 'Equipamentos', icon: Package, roles: ['admin', 'tecnico'] },
+  { to: '/tios/relatorios', label: 'Relatórios', icon: BarChart3, roles: ['admin', 'tecnico'] },
+  { to: '/tios/escolas', label: 'Escolas', icon: School, roles: ['admin', 'tecnico', 'atendente'] },
+  { to: '/tios/chat', label: 'Chat da Equipe', icon: MessageCircle, roles: ['admin', 'tecnico', 'atendente'] },
+  { to: '/tios/usuarios', label: 'Usuários', icon: Users, roles: ['admin'] },
 ];
 
 /**
@@ -63,6 +62,27 @@ export default function Sidebar({ open, onClose }) {
 
         {/* Nav — overflow visível para mostrar balão lateral */}
         <nav className="p-2 space-y-1.5">
+          <NavLink
+            to="/"
+            end
+            onClick={onClose}
+            className={({ isActive }) =>
+              `group/item relative flex items-center gap-3 h-11 rounded-xl text-sm font-medium transition-colors
+               px-3 lg:justify-center
+               ${isActive
+                 ? 'bg-brand-600 text-white shadow-soft'
+                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`
+            }
+          >
+            <Home size={20} className="shrink-0" />
+            <span className="lg:hidden whitespace-nowrap">Portal principal</span>
+            <span
+              className="hidden lg:block pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-4 px-4 py-2.5 rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 text-white text-sm font-semibold whitespace-nowrap shadow-2xl shadow-slate-900/40 ring-1 ring-white/10 opacity-0 scale-90 -translate-x-2 group-hover/item:opacity-100 group-hover/item:scale-100 group-hover/item:translate-x-0 transition-all duration-200 ease-out z-[60] before:content-[''] before:absolute before:top-1/2 before:-translate-y-1/2 before:right-full before:border-[7px] before:border-transparent before:border-r-slate-900"
+            >
+              Portal principal
+            </span>
+          </NavLink>
+
           {items
             .filter((i) => !i.roles || i.roles.includes(user?.role))
             .map((it) => {
